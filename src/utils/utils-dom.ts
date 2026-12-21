@@ -85,10 +85,17 @@ export function getContainerSize(el: HTMLElement) {
   var bw = borderWidthT + borderWidthL + borderWidthR + borderWidthB;
 
   var rect = el.getBoundingClientRect();
+  var width = rect.width;
+  var height = rect.height;
+  // The rect includes ancestors' CSS transforms (a zoomed whiteboard), but the chart is laid out before them.
+  if (Math.abs(width - el.offsetWidth) >= 1 || Math.abs(height - el.offsetHeight) >= 1) {
+    width = el.offsetWidth;
+    height = el.offsetHeight;
+  }
 
   return {
-    width: rect.width - pl - pr - 2 * bw,
-    height: rect.height - pb - pt - 2 * bw,
+    width: width - pl - pr - 2 * bw,
+    height: height - pb - pt - 2 * bw,
   };
 }
 

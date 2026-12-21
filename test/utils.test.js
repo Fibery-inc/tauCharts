@@ -411,6 +411,39 @@ describe("utils-dom", function () {
     expect(labelSize.width).to.equal(67.3125);
     expect(labelSize.height).to.equal(41.7);
   });
+
+  describe("getContainerSize", () => {
+    var host;
+
+    function appendContainer(hostTransform) {
+      host = document.createElement("div");
+      host.style.transform = hostTransform;
+      host.style.transformOrigin = "top left";
+      var container = document.createElement("div");
+      container.style.width = "600px";
+      container.style.height = "400px";
+      container.style.padding = "10px";
+      host.appendChild(container);
+      document.body.appendChild(host);
+      return container;
+    }
+
+    afterEach(() => {
+      host.remove();
+    });
+
+    it("should measure the layout size of a container scaled by an ancestor", () => {
+      var container = appendContainer("scale(0.5)");
+
+      expect(domUtils.getContainerSize(container)).to.deep.equal({ width: 600, height: 400 });
+    });
+
+    it("should measure the size of a container without transforms", () => {
+      var container = appendContainer("");
+
+      expect(domUtils.getContainerSize(container)).to.deep.equal({ width: 600, height: 400 });
+    });
+  });
 });
 
 describe("utils.hasXOverflow", function () {
