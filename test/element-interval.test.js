@@ -1156,14 +1156,18 @@ describeChart(
 describe("ELEMENT.INTERVAL", function () {
   var div;
   var size = { width: 1000, height: 1000 };
+  var globalSettings;
 
   beforeEach(function () {
     div = document.createElement("div");
     document.body.appendChild(div);
+    globalSettings = Taucharts.Plot.globalSettings;
+    Taucharts.Plot.globalSettings = testUtils.chartSettings;
   });
 
   afterEach(function () {
     div.parentNode.removeChild(div);
+    Taucharts.Plot.globalSettings = globalSettings;
   });
 
   it("should draw horizontal bar on 2 order axis", function () {

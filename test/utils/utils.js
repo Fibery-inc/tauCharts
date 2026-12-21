@@ -120,11 +120,13 @@ function describePlot(name, spec, data, fn) {
       element: null,
       chart: null,
     };
+    var globalSettings;
 
     beforeEach(function () {
       context.element = document.createElement("div");
       document.body.appendChild(context.element);
 
+      globalSettings = Taucharts.Plot.globalSettings;
       Taucharts.Plot.globalSettings = testChartSettings;
 
       context.chart = new Taucharts.Plot({
@@ -144,6 +146,7 @@ function describePlot(name, spec, data, fn) {
 
     afterEach(function () {
       context.element.parentNode.removeChild(context.element);
+      Taucharts.Plot.globalSettings = globalSettings;
     });
   });
 }
@@ -156,6 +159,7 @@ function describeChart(name, config, data, fn, options) {
       element: null,
       chart: null,
     };
+    var globalSettings;
 
     beforeEach(function () {
       Taucharts.Chart.winAware = [];
@@ -163,6 +167,7 @@ function describeChart(name, config, data, fn, options) {
       context.element.setAttribute("data-chart-id", name);
       document.body.appendChild(context.element);
 
+      globalSettings = Taucharts.Plot.globalSettings;
       Taucharts.Plot.globalSettings = testChartSettings;
 
       context.chart = new Taucharts.Chart(config);
@@ -178,6 +183,7 @@ function describeChart(name, config, data, fn, options) {
     afterEach(function () {
       context.chart.destroy();
       context.element.parentNode.removeChild(context.element);
+      Taucharts.Plot.globalSettings = globalSettings;
     });
   });
 }
