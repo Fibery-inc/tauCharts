@@ -52,6 +52,15 @@ export function isIntersect(
   return s >= 0 && s <= 1 && t >= 0 && t <= 1;
 }
 
+/** On-screen size of one SVG unit. It is not 1 when a CSS transform of an ancestor scales the chart. */
+export function getScreenScale(svg: SVGSVGElement) {
+  const rect = svg.getBoundingClientRect();
+  return {
+    x: rect.width / svg.width.baseVal.value || 1,
+    y: rect.height / svg.height.baseVal.value || 1,
+  };
+}
+
 export function getDeepTransformTranslate(node: Element) {
   var translate = { x: 0, y: 0 };
   var parent = node;

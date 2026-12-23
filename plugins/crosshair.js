@@ -86,6 +86,7 @@ function labelBox(options) {
     g.attr("transform", "");
     var view = options.chart.getLayout().contentContainer.getBoundingClientRect();
     var svg = options.chart.getSVG().getBoundingClientRect();
+    var scale = svgUtils.getScreenScale(options.chart.getSVG());
     var label = node.getBoundingClientRect();
 
     var dx =
@@ -94,7 +95,7 @@ function labelBox(options) {
     var dy =
       Math.max(0, Math.max(view.top, svg.top) - label.top) ||
       Math.min(0, Math.min(view.bottom, svg.bottom) - label.bottom);
-    g.attr("transform", "translate(" + dx + "," + dy + ")");
+    g.attr("transform", "translate(" + dx / scale.x + "," + dy / scale.y + ")");
   };
 
   var instance = {
