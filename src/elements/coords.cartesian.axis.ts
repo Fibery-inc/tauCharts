@@ -64,7 +64,7 @@ function getContainer(selection: d3Selection) {
     svg = svg.parentNode as SVGElement;
   }
 
-  return svg;
+  return svg as SVGSVGElement;
 }
 
 const Orient = {
@@ -125,7 +125,9 @@ function createAxis(config: AxisConfig) {
 
     const transition = (context as d3Transition).selection ? (context as d3Transition) : null;
     const selection = transition ? transition.selection() : (context as d3Selection);
-    const containerSize = getContainer(selection).getBoundingClientRect();
+    const container = getContainer(selection);
+    const containerRect = container.getBoundingClientRect();
+    const screenScale = utilsDraw.getScreenScale(container).x;
 
     // Set default style
     selection
@@ -308,7 +310,7 @@ function createAxis(config: AxisConfig) {
           if (isHorizontal === false && scaleGuide.facetAxis === true) {
             const facetShift = utilsDraw.parseTransformTranslate(selection.node().parentNode.getAttribute("transform"));
 
-            fixLongText(text, containerSize.width - Math.abs(facetShift.x));
+            fixLongText(text, containerRect.width / screenScale - Math.abs(facetShift.x));
           } else {
             fixLongText(text);
           }
@@ -397,7 +399,7 @@ function createAxis(config: AxisConfig) {
       var hasOverflow = false;
       if (iMaxTexts >= 0) {
         var rect = nodes[iMaxTexts].getBoundingClientRect();
-        hasOverflow = tickStep - rect.width < 8; // 2px from each side
+        hasOverflow = tickStep - rect.width / screenScale < 8; // 2px from each side
       }
       selection.classed(`${CSS_PREFIX}time-axis-overflow`, hasOverflow);
     }
@@ -423,8 +425,8 @@ function createAxis(config: AxisConfig) {
         .attr("y1", 0)
         .attr("y2", 1) as d3Selection;
       const available = {
-        left: tempLeft.node().getBoundingClientRect().left - containerSize.left,
-        right: containerSize.right - tempRight.node().getBoundingClientRect().right,
+        left: (tempLeft.node().getBoundingClientRect().left - containerRect.left) / screenScale,
+        right: (containerRect.right - tempRight.node().getBoundingClientRect().right) / screenScale,
       };
       tempLeft.remove();
       tempRight.remove();
@@ -434,7 +436,7 @@ function createAxis(config: AxisConfig) {
         const side = dir > 0 ? "right" : "left";
         const tx = position(value);
         const limit = available[side];
-        const diff = Math.ceil(rect.width / 2 - limit + 1); // 1px rounding fix
+        const diff = Math.ceil(rect.width / screenScale / 2 - limit + 1); // 1px rounding fix
         node.setAttribute("dx", String(diff > 0 ? -dir * diff : 0));
       };
       const tick0 = text.filter((d) => d === value0).node();
