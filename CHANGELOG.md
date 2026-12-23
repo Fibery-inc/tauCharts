@@ -1,3 +1,23 @@
+## 3.0.3 (december 23, 2026)
+
+- fix chart size, axis labels, legends, tooltip and crosshair when the chart is inside a container scaled by a CSS transform [#1](https://github.com/Fibery-inc/tauCharts/pull/1)
+
+## 3.0.2 (august 3, 2022)
+
+- fix crosshair label color in the dark theme
+
+## 3.0.1 (august 3, 2022)
+
+- fix colors of the tooltip, floating axes and layer labels in the dark theme
+- update the dark theme palette
+- add CSS custom properties for the floating axes shadow (`--tauchart-float-axis-shadow-color-0`, `--tauchart-float-axis-shadow-color-1`)
+
+## 3.0.0 (july 6, 2022)
+
+- **breaking:** rename the package to `@fibery/taucharts`
+- **breaking:** use CSS custom properties (`--tauchart-*`) for theming. Separate `*.dark.css` files are no longer built, add the `tau-chart-dark` class to the root `<html>` element to turn on the dark theme
+- update dependencies
+
 ## 2.8.0 (feb 26, 2020)
 
 - add possibility to use functions in tickFormat
