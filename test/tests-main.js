@@ -21,6 +21,7 @@ import "./chart-line.test.js";
 // import './chart-map.test.js'; // fails
 // import './chart-parallel.test.js'; // fails
 import "./chart-scatterplot.test.js";
+import "./css-transform.test.js";
 import "./d3-decorators.test.js";
 import "./data-processor.test.js";
 import "./element-area.test.js";

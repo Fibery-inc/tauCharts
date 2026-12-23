@@ -3,6 +3,7 @@ import * as d3 from "d3-format";
 
 const utils = Taucharts.api.utils;
 const pluginsSDK = Taucharts.api.pluginsSDK;
+const svgUtils = Taucharts.api.svgUtils;
 const RESET_SELECTOR = ".tau-chart__legend__reset";
 const COLOR_ITEM_SELECTOR = ".tau-chart__legend__item-color";
 const COLOR_TOGGLE_SELECTOR = ".tau-chart__legend__guide--color__overlay";
@@ -387,7 +388,7 @@ function ChartLegend(xSettings) {
             })
           );
           const container = self._container.lastElementChild.querySelector(".tau-chart__legend__gradient-wrapper");
-          const width = container.getBoundingClientRect().width;
+          const width = container.getBoundingClientRect().width / svgUtils.getScreenScale(self._chart.getSVG()).x;
           const totalLabelsW = labels.reduce((sum, label) => sum + getTextWidth(label), 0);
           let isVerticalLayout = false;
           if (totalLabelsW > width) {
@@ -560,7 +561,7 @@ function ChartLegend(xSettings) {
             })
           );
           const container = self._container.lastElementChild.querySelector(".tau-chart__legend__size-wrapper");
-          const width = container.getBoundingClientRect().width;
+          const width = container.getBoundingClientRect().width / svgUtils.getScreenScale(self._chart.getSVG()).x;
           const maxLabelW = Math.max.apply(null, labels.map(getTextWidth));
           let isVerticalLayout = false;
           if (maxLabelW > width / 4 || labels.length === 1) {

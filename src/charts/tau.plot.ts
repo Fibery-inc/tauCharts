@@ -3,6 +3,7 @@ import { Emitter, EventHandlerMap } from "../event";
 import { Plugins } from "../plugins";
 import * as utils from "../utils/utils";
 import * as utilsDom from "../utils/utils-dom";
+import * as utilsDraw from "../utils/utils-draw";
 import { d3_setClasses as setClasses, d3_transition as transition } from "../utils/d3-decorators";
 import { GrammarRegistry } from "../grammar-registry";
 import { unitsRegistry } from "../units-registry";
@@ -336,8 +337,9 @@ export class Plot extends Emitter {
     // Just predicate is not enough, also
     // need coordinates or event object.
     const svgRect = this._svg.getBoundingClientRect();
-    const x = event.clientX - svgRect.left;
-    const y = event.clientY - svgRect.top;
+    const scale = utilsDraw.getScreenScale(this._svg);
+    const x = (event.clientX - svgRect.left) / scale.x;
+    const y = (event.clientY - svgRect.top) / scale.y;
     const eventType = event.type;
     const isClick = eventType === "click";
     const dataEvent = isClick ? "data-click" : "data-hover";
