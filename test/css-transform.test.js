@@ -68,6 +68,19 @@ const LONG_NAME = "A category name that does not fit into the padding";
       });
     });
 
+    it("should find the hovered point when page styles stretch the svg", () => {
+      renderChart([tooltip()]);
+      chart.getSVG().style.width = "900px";
+      chart.getSVG().style.height = "500px";
+
+      data.forEach((row) => {
+        hover(row);
+        const tooltips = document.querySelectorAll(".tau-chart__tooltip");
+        expect(tooltips.length).to.equal(1);
+        expect(tooltips[0].textContent).to.contain(row.name);
+      });
+    });
+
     it("should keep an overflowing crosshair label at the edge of the chart", () => {
       renderChart([crosshair()]);
       hover(data[0]);

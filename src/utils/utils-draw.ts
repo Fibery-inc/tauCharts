@@ -55,9 +55,10 @@ export function isIntersect(
 /** On-screen size of one SVG unit. It is not 1 when a CSS transform of an ancestor scales the chart. */
 export function getScreenScale(svg: SVGSVGElement) {
   const rect = svg.getBoundingClientRect();
+  // Not the width attribute: page styles may stretch the svg, which has no viewBox, without scaling its content.
   return {
-    x: rect.width / svg.width.baseVal.value || 1,
-    y: rect.height / svg.height.baseVal.value || 1,
+    x: rect.width / svg.clientWidth || 1,
+    y: rect.height / svg.clientHeight || 1,
   };
 }
 
